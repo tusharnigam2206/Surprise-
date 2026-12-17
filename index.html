@@ -1,0 +1,318 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>I Love You Anekta 🐷🧿</title>
+  <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      min-height: 100vh;
+      font-family: 'Poppins', sans-serif;
+      background: linear-gradient(135deg, #fff0f5 0%, #ffe4ec 40%, #ffd6e7 100%);
+      color: #4a2334;
+      overflow-x: hidden;
+      position: relative;
+    }
+    .hearts-bg {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 0;
+    }
+    .floating-heart {
+      position: absolute;
+      bottom: -40px;
+      font-size: 20px;
+      opacity: 0.7;
+      animation: floatUp linear infinite;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg); opacity: 0; }
+      15% { opacity: 0.8; }
+      100% { transform: translateY(-110vh) rotate(360deg); opacity: 0; }
+    }
+    #envelope-screen {
+      position: fixed;
+      inset: 0;
+      background: linear-gradient(135deg, #ff758c 0%, #ff7eb3 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      z-index: 100;
+      transition: opacity 0.8s ease, visibility 0.8s ease;
+      padding: 20px;
+      text-align: center;
+      color: white;
+    }
+    #envelope-screen.hidden {
+      opacity: 0;
+      visibility: hidden;
+      pointer-events: none;
+    }
+    .envelope {
+      width: 140px;
+      height: 100px;
+      background: #fff;
+      border-radius: 12px;
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 46px;
+      box-shadow: 0 18px 40px rgba(0,0,0,0.18);
+      cursor: pointer;
+      animation: pulse 1.8s infinite;
+      margin-bottom: 24px;
+    }
+    @keyframes pulse {
+      0%, 100% { transform: scale(1); }
+      50% { transform: scale(1.08); }
+    }
+    #envelope-screen h1 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2.8rem;
+      margin-bottom: 10px;
+      text-shadow: 0 2px 10px rgba(0,0,0,0.15);
+    }
+    .open-btn {
+      margin-top: 16px;
+      padding: 12px 32px;
+      border: none;
+      border-radius: 999px;
+      background: #fff;
+      color: #e63973;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 10px 24px rgba(0,0,0,0.15);
+      transition: transform 0.2s ease;
+    }
+    .open-btn:hover { transform: translateY(-2px) scale(1.03); }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: 40px 20px 70px;
+      text-align: center;
+    }
+    .hero-title {
+      font-family: 'Dancing Script', cursive;
+      font-size: clamp(2.6rem, 6vw, 4.2rem);
+      color: #d6336c;
+      margin-bottom: 8px;
+      text-shadow: 0 3px 12px rgba(214,51,108,0.18);
+    }
+    .subtitle {
+      font-size: 1.05rem;
+      color: #7a3b52;
+      margin-bottom: 32px;
+    }
+    .love-card {
+      background: rgba(255, 255, 255, 0.78);
+      backdrop-filter: blur(12px);
+      border-radius: 24px;
+      padding: 28px 26px;
+      margin: 0 auto 38px;
+      max-width: 720px;
+      box-shadow: 0 14px 36px rgba(214,51,108,0.12);
+      border: 1px solid rgba(255,255,255,0.9);
+      line-height: 1.75;
+      font-size: 1.02rem;
+    }
+    .love-card h2 {
+      font-family: 'Dancing Script', cursive;
+      font-size: 2rem;
+      color: #d6336c;
+      margin-bottom: 12px;
+    }
+    .gallery {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 24px;
+      margin-bottom: 42px;
+    }
+    .polaroid {
+      background: #fff;
+      padding: 12px 12px 18px;
+      border-radius: 10px;
+      box-shadow: 0 12px 26px rgba(74,35,52,0.14);
+      transition: transform 0.3s ease, box-shadow 0.3s ease;
+      cursor: pointer;
+    }
+    .polaroid:nth-child(odd) { transform: rotate(-2deg); }
+    .polaroid:nth-child(even) { transform: rotate(2deg); }
+    .polaroid:hover {
+      transform: rotate(0deg) translateY(-8px) scale(1.03);
+      box-shadow: 0 18px 34px rgba(214,51,108,0.22);
+      z-index: 2;
+    }
+    .polaroid img {
+      width: 100%;
+      height: 240px;
+      object-fit: cover;
+      border-radius: 6px;
+      display: block;
+      background: #ffe8f0;
+    }
+    .caption {
+      margin-top: 12px;
+      font-family: 'Dancing Script', cursive;
+      font-size: 1.35rem;
+      color: #b52b59;
+    }
+    .love-meter {
+      background: rgba(255,255,255,0.82);
+      border-radius: 22px;
+      padding: 24px;
+      max-width: 520px;
+      margin: 0 auto;
+      box-shadow: 0 12px 30px rgba(214,51,108,0.14);
+    }
+    .love-btn {
+      margin-top: 14px;
+      padding: 13px 28px;
+      border: none;
+      border-radius: 999px;
+      background: linear-gradient(135deg, #ff4d79, #e63973);
+      color: #fff;
+      font-weight: 600;
+      font-size: 1rem;
+      cursor: pointer;
+      box-shadow: 0 8px 20px rgba(230,57,115,0.35);
+      transition: transform 0.15s ease;
+    }
+    .love-btn:active { transform: scale(0.95); }
+    #love-count {
+      margin-top: 12px;
+      font-weight: 500;
+      color: #b52b59;
+    }
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(0,0,0,0.82);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 200;
+      padding: 20px;
+    }
+    .lightbox.active { display: flex; }
+    .lightbox img {
+      max-width: 92vw;
+      max-height: 82vh;
+      border-radius: 12px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.4);
+    }
+    .close-lb {
+      position: absolute;
+      top: 20px;
+      right: 26px;
+      color: #fff;
+      font-size: 2rem;
+      cursor: pointer;
+      font-weight: bold;
+    }
+  </style>
+</head>
+<body>
+  <div class="hearts-bg" id="hearts-bg"></div>
+
+  <div id="envelope-screen">
+    <div class="envelope" onclick="openSurprise()">💌</div>
+    <h1>A Little Surprise for Anekta 🐷🧿</h1>
+    <p>Tap below to open your special message</p>
+    <button class="open-btn" onclick="openSurprise()">Open With Love</button>
+  </div>
+
+  <div class="container">
+    <h1 class="hero-title">I Love You Anekta 🐷🧿</h1>
+    <p class="subtitle">Every moment with you is my favorite memory</p>
+
+    <div class="love-card">
+      <h2>My Dearest Anekta,</h2>
+      <p>
+        From our silly faces to the quiet moments when I just look at you and smile,
+        you make my whole world brighter. Thank you for being my happiness, my peace,
+        and my favorite person to laugh with every single day. No evil eye can ever touch us 🧿 —
+        I love you endlessly!
+      </p>
+    </div>
+
+    <div class="gallery">
+      <div class="polaroid" onclick="openLightbox('IMG_8526.jpeg')">
+        <img src="IMG_8526.jpeg" alt="Anekta and me moment 1">
+        <div class="caption">Close to my heart 💕</div>
+      </div>
+      <div class="polaroid" onclick="openLightbox('IMG_8521.jpeg')">
+        <img src="IMG_8521.jpeg" alt="Anekta and me moment 2">
+        <div class="caption">That gorgeous smile 😍</div>
+      </div>
+      <div class="polaroid" onclick="openLightbox('IMG_8529.jpeg')">
+        <img src="IMG_8529.jpeg" alt="Anekta and me moment 3">
+        <div class="caption">Call me maybe? 🤙❤️</div>
+      </div>
+      <div class="polaroid" onclick="openLightbox('IMG_8527.jpeg')">
+        <img src="IMG_8527.jpeg" alt="Anekta and me moment 4">
+        <div class="caption">My silly partner in crime 🐷</div>
+      </div>
+      <div class="polaroid" onclick="openLightbox('IMG_8528.jpeg')">
+        <img src="IMG_8528.jpeg" alt="Anekta and me moment 5">
+        <div class="caption">Forever &amp; always 🧿✨</div>
+      </div>
+    </div>
+
+    <div class="love-meter">
+      <h3>How much do I love you?</h3>
+      <button class="love-btn" onclick="sendLove()">Send a Hug &amp; Kiss 💖</button>
+      <div id="love-count">Infinity + 0 extra hugs sent!</div>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <span class="close-lb">&times;</span>
+    <img id="lightbox-img" src="" alt="Preview">
+  </div>
+
+  <script>
+    const bg = document.getElementById('hearts-bg');
+    const emojis = ['💖', '💕', '💗', '🐷', '🧿', '✨'];
+    for (let i = 0; i < 24; i++) {
+      const span = document.createElement('span');
+      span.className = 'floating-heart';
+      span.textContent = emojis[i % emojis.length];
+      span.style.left = Math.random() * 100 + 'vw';
+      span.style.animationDuration = (6 + Math.random() * 8) + 's';
+      span.style.animationDelay = (Math.random() * 6) + 's';
+      span.style.fontSize = (16 + Math.random() * 18) + 'px';
+      bg.appendChild(span);
+    }
+
+    function openSurprise() {
+      document.getElementById('envelope-screen').classList.add('hidden');
+    }
+
+    let hugs = 0;
+    function sendLove() {
+      hugs++;
+      document.getElementById('love-count').textContent =
+        `Infinity + ${hugs} extra hug${hugs === 1 ? '' : 's'} & kiss${hugs === 1 ? '' : 'es'} sent! 🐷🧿`;
+    }
+
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').classList.add('active');
+    }
+
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('active');
+    }
+  </script>
+</body>
+</html>
